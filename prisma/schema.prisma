@@ -13,3 +13,19 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model User {
+  id        Int      @id @default(autoincrement())
+  clerkId   String   @unique
+  createdAt DateTime @default(now())
+  boards    Board[]
+}
+
+model Board {
+  id        String   @id @default(uuid())
+  ownerId   String
+  title     String   @default("Untitled")
+  sceneJson String
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+  owner     User     @relation(fields: [ownerId], references: [clerkId])
+}
