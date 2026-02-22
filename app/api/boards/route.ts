@@ -18,3 +18,21 @@ export async function GET() {
   }
   return NextResponse.json(boards);
 }
+
+export async function POST(request: NextRequest) {
+  const userId = (await currentUser())?.id;
+
+  if (!userId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const newBoard = await prisma.board.create({
+    data: {
+      ownerId: userId,
+      sceneJson: JSON.stringify({
+        sampleJson: "This is a sample JSON for the board scene.",
+      }),
+    },
+  });
+  return NextResponse.json({ id: newBoard.id, sceneJson: newBoard.sceneJson });
+}
