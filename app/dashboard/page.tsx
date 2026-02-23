@@ -1,63 +1,46 @@
-import Navbar from "../components/Navbar";
+import { Lock, Plus } from "lucide-react";
+import { UserButton } from "@clerk/nextjs";
+import { currentUser } from "@clerk/nextjs/server";
+import DashboardGrid from "../components/DashboardGrid";
 
-export default function Dashboard() {
+export default async function DashboardPage() {
+  const firstName = (await currentUser())?.firstName || "Unknown";
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
-      <Navbar />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-4xl font-bold text-zinc-900 dark:text-white mb-8">
-          Dashboard
-        </h1>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white dark:bg-zinc-800 p-6 rounded-lg shadow">
-            <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-2">
-              Total Users
-            </h3>
-            <p className="text-3xl font-bold text-blue-600">1,234</p>
-          </div>
-
-          <div className="bg-white dark:bg-zinc-800 p-6 rounded-lg shadow">
-            <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-2">
-              Active Projects
-            </h3>
-            <p className="text-3xl font-bold text-green-600">42</p>
-          </div>
-
-          <div className="bg-white dark:bg-zinc-800 p-6 rounded-lg shadow">
-            <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-2">
-              Pending Tasks
-            </h3>
-            <p className="text-3xl font-bold text-orange-600">18</p>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-zinc-800 p-6 rounded-lg shadow">
-          <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">
-            Recent Activity
-          </h2>
-          <div className="space-y-4">
-            <div className="border-b border-zinc-200 dark:border-zinc-700 pb-4">
-              <p className="text-zinc-900 dark:text-white">
-                New user registered
-              </p>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                2 hours ago
-              </p>
+    <div className="min-h-screen bg-[#f2f2f9]">
+      {/* Main Content */}
+      <main className="p-8 max-w-7xl mx-auto">
+        <div className="">
+          <div className=" flex items-start justify-between mb-8 p-6 rounded-lg">
+            {/* Private Header */}
+            <div className="mb-8 ">
+              {/* <PrivateHeader /> */}
+              <div className="mb-8">
+                <div className="flex items-center gap-2 mb-2">
+                  <Lock className="w-6 h-6 text-gray-700" />
+                  <h1 className="text-3xl font-bold text-gray-900">Private</h1>
+                </div>
+                <p className="text-gray-600 text-sm">
+                  Only you can access these boards, no one else in the world can
+                  see them :)
+                  <br />
+                  Create by clicking the Add button, in top Right
+                </p>
+              </div>
+              {/* Create Scene Button */}
+              <button className="flex items-center gap-3 px-6 py-3 bg-white rounded-lg">
+                <div className="w-8 h-8 rounded-full bg-[#b3afff] flex items-center justify-center">
+                  <Plus className="w-5 h-5 text-black" />
+                </div>
+                <span>Create Scene</span>
+              </button>
             </div>
-            <div className="border-b border-zinc-200 dark:border-zinc-700 pb-4">
-              <p className="text-zinc-900 dark:text-white">Project completed</p>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                5 hours ago
-              </p>
-            </div>
-            <div className="pb-4">
-              <p className="text-zinc-900 dark:text-white">Task assigned</p>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                1 day ago
-              </p>
+            <div className="flex items-center gap-2 mb-2">
+              <h3 className="text-lg font-semibold">Hi, User</h3>
+              <UserButton></UserButton>
             </div>
           </div>
+          {/* Boards Grid */}
+          <DashboardGrid></DashboardGrid>
         </div>
       </main>
     </div>

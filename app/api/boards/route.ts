@@ -12,8 +12,14 @@ export async function GET() {
     where: {
       ownerId: userId,
     },
+    select:{
+      id:true,
+      sceneJson:true,
+      updatedAt:true,
+      title:true,
+    }
   });
-  if (!boards) {
+  if (!boards || boards.length === 0) {
     return NextResponse.json({ error: "Boards not found" }, { status: 404 });
   }
   return NextResponse.json(boards);
