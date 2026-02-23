@@ -23,5 +23,26 @@ export async function GET(req: NextRequest) {
   );
 }
 
-
-export async f
+export async function PUT(req: NextRequest) {
+  const { title, newSceneJson } = await req.json();
+  const userId = (await currentUser())?.id;
+  const { id } = await req.json();
+  if (!userId) {
+    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+  } else if (!title || !newSceneJson) {
+    return NextResponse.json(
+      { message: "invalid board data" },
+      { status: 402 },
+    );
+  }
+  await prisma.board.update({
+    where: {
+      ownerId: userId,
+      id: id,
+    },
+    data:{
+        sceneJson:newSceneJson,
+        title
+    }
+  });
+}
