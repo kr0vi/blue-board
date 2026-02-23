@@ -1,13 +1,15 @@
+import { requireUser } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/prisma";
 import { currentUser } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
-  const userId = (await currentUser())?.id;
-  const { id } = await req.json();
+  const { userId } = await requireUser();
+
   if (!userId) {
-    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  const { id } = await req.json();
   const foundBoard = await prisma.board.findFirst({
     where: {
       ownerId: userId,
@@ -24,25 +26,27 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PUT(req: NextRequest) {
+  const { userId } = await requireUser();
   const { title, newSceneJson } = await req.json();
-  const userId = (await currentUser())?.id;
-  const { id } = await req.json();
+
   if (!userId) {
-    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
-  } else if (!title || !newSceneJson) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  else if (!title || !newSceneJson) {
     return NextResponse.json(
       { message: "invalid board data" },
       { status: 402 },
     );
   }
+  const { id } = await req.json();
   await prisma.board.update({
     where: {
       ownerId: userId,
       id: id,
     },
-    data:{
-        sceneJson:newSceneJson,
-        title
-    }
+    data: {
+      sceneJson: newSceneJson,
+      title,
+    },
   });
 }

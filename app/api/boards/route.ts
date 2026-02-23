@@ -1,9 +1,9 @@
+import { requireUser } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/prisma";
-import { currentUser } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET() {
-  const userId = (await currentUser())?.id;
+  const { userId } = await requireUser();
 
   if (!userId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -20,7 +20,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  const userId = (await currentUser())?.id;
+  const { userId } = await requireUser();
 
   if (!userId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
