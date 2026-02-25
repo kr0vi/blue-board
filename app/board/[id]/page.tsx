@@ -89,7 +89,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <div className="flex h-screen bg-black items-center justify-center flex-col gap-4 relative">
-      <div className="w-[90vw] h-[90vh] custom-styles">
+      <div className="w-screen h-screen custom-styles">
         <Excalidraw
           UIOptions={UIOptions}
           excalidrawAPI={(api) => {
