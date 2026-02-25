@@ -40,5 +40,5 @@ export async function POST(request: NextRequest) {
       }),
     },
   });
-  return NextResponse.json({ id: newBoard.id, sceneJson: newBoard.sceneJson });
+  return NextResponse.json({ id: newBoard.id });
 }
