@@ -8,6 +8,7 @@ import "@excalidraw/excalidraw/index.css";
 //@ts-ignore
 import "@/app/excalidrawOverrides.css";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 function page({ params }: { params: Promise<{ id: string }> }) {
   const [excalidrawAPI, setExcalidrawAPI] =
@@ -97,9 +98,11 @@ function page({ params }: { params: Promise<{ id: string }> }) {
           }}
           renderTopRightUI={() => (
             <div className="flex gap-2 items-center">
+              <Link href="/dashboard">
               <button className=" bg-[#232329] text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100">
                 DashBoard
               </button>
+              </Link>
               <button
                 onClick={() => setSavingModal(true)}
                 className=" bg-[#232329] text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
