@@ -15,7 +15,7 @@ function CreateScene() {
   };
 
   return (
-    <button className="flex items-center gap-3 px-6 py-3 bg-white rounded-lg">
+    <button className="flex items-center gap-3 px-6 py-3 bg-white rounded-lg cursor-pointer text-black" onClick={handleClick}>
       <div className="w-8 h-8 rounded-full bg-[#b3afff] flex items-center justify-center">
         <Plus className="w-5 h-5 text-black" />
       </div>
