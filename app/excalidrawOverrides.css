@@ -1,0 +1,7 @@
+.excalidraw .dropdown-menu-button {
+  display: none !important;
+}
+
+.excalidraw .sidebar-trigger{
+    display: none !important;
+}

@@ -1,34 +1,23 @@
 "use client";
 import { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
-import { Excalidraw, restore } from "@excalidraw/excalidraw";
+import { Excalidraw, restore, serializeAsJSON } from "@excalidraw/excalidraw";
 import axios from "axios";
 import { use, useEffect, useState } from "react";
 //@ts-ignore
 import "@excalidraw/excalidraw/index.css";
-
-
-
+//@ts-ignore
+import "@/app/excalidrawOverrides.css";
+import { useRouter } from "next/navigation";
 
 function page({ params }: { params: Promise<{ id: string }> }) {
   const [excalidrawAPI, setExcalidrawAPI] =
     useState<null | ExcalidrawImperativeAPI>(null);
   const [currenSceneJson, setCurrentSceneJson] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [savingModal, setSavingModal] = useState(false);
+  const [boardName, setBoardName] = useState("");
+  const router = useRouter();
   const id = use(params).id;
-  const restoreScene = () => {
-    if (!excalidrawAPI) return;
-    const restored = restore(
-      JSON.parse(currenSceneJson),
-      null, // current appState (usually null)
-      null, // current elements (usually null)
-    );
-
-    excalidrawAPI.updateScene({
-      elements: restored.elements,
-      appState: { ...restored.appState, theme: "dark" },
-    });
-    setLoading(false);
-  };
   useEffect(() => {
     const fetchScene = async () => {
       const { data } = await axios.get("/api/boards/" + id);
@@ -38,6 +27,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       }
       console.log("fetched scene json", data.sceneJson);
       setCurrentSceneJson(data.sceneJson);
+      setBoardName(data.title);
     };
 
     fetchScene();
@@ -61,27 +51,111 @@ function page({ params }: { params: Promise<{ id: string }> }) {
     }
   }, [currenSceneJson, excalidrawAPI]);
 
-  return (
-    <div className="flex h-screen bg-black items-center justify-center flex-col gap-4">
-      <div className="w-[90vw] h-[90vh] custom-styles">
-        {/* <h1 className="text-red-500">hello how are you</h1> */}
+  const UIOptions = {
+    canvasActions: {
+      changeViewBackgroundColor: false,
+      // clearCanvas: false,
+      // export: false,
+      saveToActionFile: false,
+      loadScene: false,
+      toggleTheme: false,
+      saveAsImage: false,
+    },
+  };
 
+  const handleSaveScene = async () => {
+    if (!excalidrawAPI) return;
+    if (boardName.trim().length === 0) {
+      alert("Please enter a valid board name");
+      return;
+    }
+    const title = boardName;
+    const elements = excalidrawAPI.getSceneElements();
+    const appState = excalidrawAPI.getAppState();
+    const files = excalidrawAPI.getFiles();
+
+    const json = serializeAsJSON(
+      elements,
+      appState,
+      files,
+      "database", // or "database"
+    );
+    await axios.put("/api/boards/" + id, {
+      title,
+      newSceneJson: json,
+    });
+    router.push("/dashboard");
+  };
+
+  return (
+    <div className="flex h-screen bg-black items-center justify-center flex-col gap-4 relative">
+      <div className="w-[90vw] h-[90vh] custom-styles">
         <Excalidraw
+          UIOptions={UIOptions}
           excalidrawAPI={(api) => {
             setExcalidrawAPI(api);
           }}
+          renderTopRightUI={() => (
+            <div className="flex gap-2 items-center">
+              <button className=" bg-[#232329] text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100">
+                DashBoard
+              </button>
+              <button
+                onClick={() => setSavingModal(true)}
+                className=" bg-[#232329] text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
+              >
+                Save Scene
+              </button>
+            </div>
+          )}
+
           // theme="dark"
         />
+        {savingModal && (
+          <>
+            {/* Modal Backdrop */}
+            <div
+              className="fixed inset-0 bg-black opacity-50 z-40"
+              onClick={() => setSavingModal(false)}
+            />
+            {/* Save Modal */}
+            <div className="bg-[#232329] rounded-lg w-[400px] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 p-6 shadow-2xl border border-[#36363f]">
+              <h2 className="text-white text-lg font-medium mb-4">
+                Save Board
+              </h2>
+
+              <div className="mb-6">
+                <label className="text-[#ced4da] text-sm block mb-2">
+                  Title
+                </label>
+                <input
+                  type="text"
+                  placeholder="Enter board name"
+                  className="w-full bg-[#1e1e24] text-white px-3 py-2 rounded border border-[#36363f] focus:outline-none focus:border-[#6965db] transition-colors"
+                  // autoFocus
+                  value={boardName}
+                  onChange={(e) => setBoardName(e.target.value)}
+                />
+              </div>
+
+              <div className="flex gap-3 justify-end">
+                <button
+                  onClick={() => setSavingModal(false)}
+                  className="bg-[#36363f] text-white rounded px-4 py-2 text-sm hover:bg-[#45454f] transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleSaveScene}
+                  className="bg-[#6965db] text-white rounded px-4 py-2 text-sm hover:bg-[#7c78eb] transition-colors font-medium"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </>
+        )}
       </div>
-      <button className=" bg-blue-500 text-white px-4 py-2 rounded">
-        Save Scene
-      </button>
-      <button
-        // onClick={restoreScene}
-        className=" bg-red-500 text-white px-4 py-2 rounded"
-      >
-        restore Scene
-      </button>
     </div>
   );
 }
