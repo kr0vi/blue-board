@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { prisma } from "@/app/lib/prisma";
+import { starterBoard } from "./starterBoard";
 
 export async function requireUser() {
   const { userId } = await auth();
@@ -20,6 +21,15 @@ export async function requireUser() {
     user = await prisma.user.create({
       data: {
         clerkId: userId,
+      },
+    });
+    const newBoard = await prisma.board.create({
+      data: {
+        ownerId: userId,
+        sceneJson: JSON.stringify({
+          sampleJson: starterBoard,
+        }),
+        title: "Welcome to Blue Board!",
       },
     });
   }

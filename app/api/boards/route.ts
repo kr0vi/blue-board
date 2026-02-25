@@ -1,5 +1,6 @@
 import { requireUser } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/prisma";
+import { starterBoard } from "@/app/lib/starterBoard";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET() {
@@ -12,12 +13,12 @@ export async function GET() {
     where: {
       ownerId: userId,
     },
-    select:{
-      id:true,
-      sceneJson:true,
-      updatedAt:true,
-      title:true,
-    }
+    select: {
+      id: true,
+      sceneJson: true,
+      updatedAt: true,
+      title: true,
+    },
   });
   if (!boards || boards.length === 0) {
     return NextResponse.json({ error: "Boards not found" }, { status: 404 });
@@ -36,7 +37,7 @@ export async function POST(request: NextRequest) {
     data: {
       ownerId: userId,
       sceneJson: JSON.stringify({
-        sampleJson: "This is a sample JSON for the board scene.",
+        sampleJson: starterBoard,
       }),
     },
   });

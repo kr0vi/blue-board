@@ -81,6 +81,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       files,
       "database", // or "database"
     );
+    console.log("saving scene json", json);
     await axios.put("/api/boards/" + id, {
       title,
       newSceneJson: json,
