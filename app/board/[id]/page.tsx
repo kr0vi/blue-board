@@ -9,6 +9,19 @@ import "@excalidraw/excalidraw/index.css";
 import "@/app/excalidrawOverrides.css";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import DashboardButton from "@/app/components/DashboardButton";
+
+const UIOptions = {
+  canvasActions: {
+    changeViewBackgroundColor: false,
+    // clearCanvas: false,
+    // export: false,
+    saveToActionFile: false,
+    loadScene: false,
+    toggleTheme: false,
+    saveAsImage: false,
+  },
+};
 
 function page({ params }: { params: Promise<{ id: string }> }) {
   const [excalidrawAPI, setExcalidrawAPI] =
@@ -20,8 +33,11 @@ function page({ params }: { params: Promise<{ id: string }> }) {
   const [boardName, setBoardName] = useState("");
   const router = useRouter();
   const id = use(params).id;
+
+  // use effect for fetching board data on page load
   useEffect(() => {
-    console.log("fetching board data");
+    // console.log("fetching board data");
+
     const fetchScene = async () => {
       const { data } = await axios.get("/api/boards/" + id);
       if (data.status !== 200) {
@@ -31,14 +47,17 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       // console.log("fetched scene json", data.sceneJson);
       setCurrentSceneJson(data.sceneJson);
       setBoardName(data.title);
-      console.log("fetching board data success");
+      localStorage.setItem("board_" + id, data.sceneJson);
+      // console.log("fetching board data success");
     };
 
     fetchScene();
     // console.log("sceneJson updated with", currenSceneJson);
   }, []);
+
+  // use effect for updating excalidraw scene when fetched data is available
   useEffect(() => {
-    console.log("updating board with new data");
+    // console.log("updating board with new data");
     if (currenSceneJson) {
       // console.log("sceneJson updated with", currenSceneJson);
       if (excalidrawAPI) {
@@ -56,18 +75,6 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       }
     }
   }, [currenSceneJson, excalidrawAPI]);
-
-  const UIOptions = {
-    canvasActions: {
-      changeViewBackgroundColor: false,
-      // clearCanvas: false,
-      // export: false,
-      saveToActionFile: false,
-      loadScene: false,
-      toggleTheme: false,
-      saveAsImage: false,
-    },
-  };
 
   const handleSaveScene = async () => {
     if (!excalidrawAPI) return;
@@ -97,18 +104,9 @@ function page({ params }: { params: Promise<{ id: string }> }) {
   const handleDeleteScene = async () => {
     await axios.delete("/api/boards/" + id);
     router.push("/dashboard");
-  }
+  };
 
-
-  if (false) {
-    return (
-      <div className="flex h-screen bg-black items-center justify-center flex-col gap-4">
-        <div className="w-16 h-16 border-4 border-gray-300 border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-gray-300 mt-4">Loading board...</p>
-      </div>
-    );
-  }
-
+  console.log("current loading state", loading);
   return (
     <div className="flex h-screen bg-black items-center justify-center flex-col gap-4 relative">
       <div className="w-screen h-screen custom-styles relative">
@@ -137,57 +135,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
 
           // theme="dark"
         />
-        <div className="absolute top-4 left-4 z-100">
-          <Link href="/dashboard">
-            <button className=" bg-[#232329] cursor-pointer text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100">
-              Dashboard
-            </button>
-          </Link>
-        </div>
-        {savingModal && (
-          <>
-            {/* Modal Backdrop */}
-            <div
-              className="fixed inset-0 bg-black opacity-50 z-40"
-              onClick={() => setSavingModal(false)}
-            />
-            {/* Save Modal */}
-            <div className="bg-[#232329] rounded-lg w-[400px] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 p-6 shadow-2xl border border-[#36363f]">
-              <h2 className="text-white text-lg font-medium mb-4">
-                Save Board
-              </h2>
-
-              <div className="mb-6">
-                <label className="text-[#ced4da] text-sm block mb-2">
-                  Title
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enter board name"
-                  className="w-full bg-[#1e1e24] text-white px-3 py-2 rounded border border-[#36363f] focus:outline-none focus:border-[#6965db] transition-colors"
-                  // autoFocus
-                  value={boardName}
-                  onChange={(e) => setBoardName(e.target.value)}
-                />
-              </div>
-
-              <div className="flex gap-3 justify-end">
-                <button
-                  onClick={() => setSavingModal(false)}
-                  className="bg-[#36363f] text-white rounded px-4 py-2 text-sm hover:bg-[#45454f] transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleSaveScene}
-                  className="bg-[#6965db] text-white rounded px-4 py-2 text-sm hover:bg-[#7c78eb] transition-colors font-medium"
-                >
-                  Save
-                </button>
-              </div>
-            </div>
-          </>
-        )}
+        <DashboardButton />
         {savingModal && (
           <>
             {/* Modal Backdrop */}
@@ -262,6 +210,14 @@ function page({ params }: { params: Promise<{ id: string }> }) {
                   Delete
                 </button>
               </div>
+            </div>
+          </>
+        )}
+        {loading && (
+          <>
+            <div className="absolute  inset-0 bg-black/5 z-40 flex items-center justify-center flex-col">
+              <div className="w-8 h-8 border-4 border-gray-300 border-t-transparent rounded-full animate-spin"></div>
+              <p className="text-gray-300 mt-4">Loading board...</p>
             </div>
           </>
         )}
