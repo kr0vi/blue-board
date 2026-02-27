@@ -8,6 +8,7 @@ import "@excalidraw/excalidraw/index.css";
 //@ts-ignore
 import "@/app/excalidrawOverrides.css";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 function page({ params }: { params: Promise<{ id: string }> }) {
   const [excalidrawAPI, setExcalidrawAPI] =
@@ -110,7 +111,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <div className="flex h-screen bg-black items-center justify-center flex-col gap-4 relative">
-      <div className="w-screen h-screen custom-styles">
+      <div className="w-screen h-screen custom-styles relative">
         <Excalidraw
           UIOptions={UIOptions}
           excalidrawAPI={(api) => {
@@ -136,6 +137,13 @@ function page({ params }: { params: Promise<{ id: string }> }) {
 
           // theme="dark"
         />
+        <div className="absolute top-4 left-4 z-100">
+          <Link href="/dashboard">
+            <button className=" bg-[#232329] cursor-pointer text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100">
+              Dashboard
+            </button>
+          </Link>
+        </div>
         {savingModal && (
           <>
             {/* Modal Backdrop */}
