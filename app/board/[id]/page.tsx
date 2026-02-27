@@ -20,23 +20,26 @@ function page({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter();
   const id = use(params).id;
   useEffect(() => {
+    console.log("fetching board data");
     const fetchScene = async () => {
       const { data } = await axios.get("/api/boards/" + id);
       if (data.status !== 200) {
         console.error("board not found");
         return;
       }
-      console.log("fetched scene json", data.sceneJson);
+      // console.log("fetched scene json", data.sceneJson);
       setCurrentSceneJson(data.sceneJson);
       setBoardName(data.title);
+      console.log("fetching board data success");
     };
 
     fetchScene();
-    console.log("sceneJson updated with", currenSceneJson);
+    // console.log("sceneJson updated with", currenSceneJson);
   }, []);
   useEffect(() => {
+    console.log("updating board with new data");
     if (currenSceneJson) {
-      console.log("sceneJson updated with", currenSceneJson);
+      // console.log("sceneJson updated with", currenSceneJson);
       if (excalidrawAPI) {
         const restored = restore(
           JSON.parse(currenSceneJson),
@@ -48,6 +51,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
           appState: { ...restored.appState, theme: "dark" },
         });
         setLoading(false);
+        console.log("updating board success");
       }
     }
   }, [currenSceneJson, excalidrawAPI]);
@@ -81,13 +85,22 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       files,
       "database", // or "database"
     );
-    console.log("saving scene json", json);
+    // console.log("saving scene json", json);
     await axios.put("/api/boards/" + id, {
       title,
       newSceneJson: json,
     });
     router.push("/dashboard");
   };
+
+  if (false) {
+    return (
+      <div className="flex h-screen bg-black items-center justify-center flex-col gap-4">
+        <div className="w-16 h-16 border-4 border-gray-300 border-t-transparent rounded-full animate-spin"></div>
+        <p className="text-gray-300 mt-4">Loading board...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="flex h-screen bg-black items-center justify-center flex-col gap-4 relative">
@@ -100,9 +113,9 @@ function page({ params }: { params: Promise<{ id: string }> }) {
           renderTopRightUI={() => (
             <div className="flex gap-2 items-center">
               <Link href="/dashboard">
-              <button className=" bg-[#232329] text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100">
-                DashBoard
-              </button>
+                <button className=" bg-[#232329] text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100">
+                  DashBoard
+                </button>
               </Link>
               <button
                 onClick={() => setSavingModal(true)}

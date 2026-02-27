@@ -7,10 +7,10 @@ import { useEffect, useState } from "react";
 async function fetchBoards() {
   try {
     const response = await axios.get("http://localhost:3000/api/boards");
-    console.log("Boards data:", response.data);
+    // console.log("Boards data:", response.data);
     return response.data;
   } catch (error) {
-    console.error("Error fetching boards:", error);
+    // console.error("Error fetching boards:", error);
   }
 }
 
