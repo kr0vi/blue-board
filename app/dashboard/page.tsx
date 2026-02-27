@@ -7,7 +7,7 @@ import CreateScene from "../components/CreateScene";
 export default async function DashboardPage() {
   const firstName = (await currentUser())?.firstName || "Unknown";
   return (
-    <div className="min-h-screen bg-[#f2f2f9]">
+    <div className="min-h-screen bg-[#f2f2f9] text-black">
       {/* Main Content */}
       <main className="p-8 max-w-7xl mx-auto">
         <div className="">
@@ -31,7 +31,7 @@ export default async function DashboardPage() {
              <CreateScene></CreateScene>
             </div>
             <div className="flex items-center gap-2 mb-2">
-              <h3 className="text-lg font-semibold">Hi, User</h3>
+              <h3 className="text-lg font-semibold">Hi, {firstName}</h3>
               <UserButton></UserButton>
             </div>
           </div>
