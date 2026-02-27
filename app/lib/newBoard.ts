@@ -1,7 +1,7 @@
 export const newBoard = {
   type: "excalidraw",
   version: 2,
-  source: "http://localhost:3000",
+  source: process.env.BACKEND_URL || "http://localhost:3000",
   elements: [
     {
       id: "daZuHuhIpHunJkQtZWcD8",

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 async function fetchBoards() {
   try {
-    const response = await axios.get("http://localhost:3000/api/boards");
+    const response = await axios.get("/api/boards");
     // console.log("Boards data:", response.data);
     return response.data;
   } catch (error) {
