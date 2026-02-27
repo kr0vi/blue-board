@@ -26,9 +26,9 @@ export function BoardCard({ id, title, lastEdited }: BoardCardProps) {
               Last edited: {getRelativeTime(lastEdited)}
             </p>
           </div>
-          <div className="absolute right-5 top-5 rounded-full bg-white z-100 ">
+          {/* <div className="absolute right-5 top-5 rounded-full bg-white z-100 ">
             <Trash2 className="scale-60" />
-          </div>
+          </div> */}
         </div>
       </div>
     </Link>

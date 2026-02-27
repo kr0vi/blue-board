@@ -57,3 +57,19 @@ export async function PUT(
   });
   return NextResponse.json({ message: "board updated" }, { status: 200 });
 }
+
+
+export async function DELETE(req:NextRequest,{params}:{params:Promise<{id:string}>}){
+  const { userId } = await requireUser();
+  const { id } = await params;
+  if(!userId){
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  await prisma.board.delete({
+    where:{
+      id,
+      ownerId: userId,
+    }
+  })
+  return NextResponse.json({ message: "board deleted" }, { status: 200 });
+}
