@@ -11,7 +11,7 @@ export function BoardCard({
   id,
   title,
   lastEdited
-}: BoardCardProps) {
+}: BoardCardProps) {``
   return (
     <Link
       href={`/board/${id}`}

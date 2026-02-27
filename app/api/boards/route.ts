@@ -1,6 +1,6 @@
 import { requireUser } from "@/app/lib/auth";
+import { newBoard } from "@/app/lib/newBoard";
 import { prisma } from "@/app/lib/prisma";
-import { starterBoard } from "@/app/lib/starterBoard";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET() {
@@ -33,13 +33,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const newBoard = await prisma.board.create({
+  const newBoardRec = await prisma.board.create({
     data: {
       ownerId: userId,
       sceneJson: JSON.stringify({
-        sampleJson: starterBoard,
+        ...newBoard,
       }),
+      title: "New Board",
     },
   });
-  return NextResponse.json({ id: newBoard.id });
+  return NextResponse.json({ id: newBoardRec.id });
 }

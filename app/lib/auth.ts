@@ -23,16 +23,16 @@ export async function requireUser() {
         clerkId: userId,
       },
     });
+    console.log("adding starter board for new user");
     const newBoard = await prisma.board.create({
       data: {
         ownerId: userId,
-        sceneJson: JSON.stringify({
-          sampleJson: starterBoard,
-        }),
+        sceneJson: JSON.stringify({ ...starterBoard }),
         title: "Welcome to Blue Board!",
       },
     });
+    console.log("added started board for new user", newBoard.title);
+    console.log("added user");
   }
-  console.log("user found in db");
   return { userId, user };
 }
