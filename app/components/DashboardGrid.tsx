@@ -8,6 +8,9 @@ async function fetchBoards() {
   try {
     const response = await axios.get("/api/boards");
     // console.log("Boards data:", response.data);
+    if (response.data.errorCode === "bnf_001") {
+      return [];
+    }
     return response.data;
   } catch (error) {
     // console.error("Error fetching boards:", error);
@@ -53,14 +56,19 @@ function DashboardGrid() {
   }
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {boards.map((board) => (
-        <BoardCard
-          key={board.id}
-          id={board.id}
-          title={board.title}
-          lastEdited={board.updatedAt}
+      {boards.length === 0 ? (  
+        <div className="col-span-full text-center text-gray-500 py-12">
+          No boards available
+        </div>
+      ) : (
+        boards.map((board) => (
+          <BoardCard
+            key={board.id}
+            id={board.id}
+            title={board.title}
+            lastEdited={board.updatedAt}
         />
-      ))}
+      )))}
     </div>
   );
 }

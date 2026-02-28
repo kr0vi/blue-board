@@ -1,5 +1,5 @@
 "use client";
-import { Excalidraw } from "@excalidraw/excalidraw";
+// import { Excalidraw } from "@excalidraw/excalidraw";
 //@ts-ignore
 import "@excalidraw/excalidraw/index.css";
 import { newBoard } from "../lib/newBoard";
@@ -29,14 +29,15 @@ function page() {
   return (
     <div className="flex h-screen bg-black items-center justify-center flex-col gap-4 relative">
       <div className="w-[100%] h-[900%] custom-styles">
-        <Excalidraw
+        {/* <Excalidraw
           UIOptions={UIOptions}
           excalidrawAPI={(ap)=>setApi(ap)}
           
           // @ts-ignore
           initialData={sceneJson}
           // theme="dark"
-        />
+        /> */}
+        route for testing purposes of new features
       </div>
     </div>
   );

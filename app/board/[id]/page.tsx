@@ -1,6 +1,6 @@
 "use client";
 import { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
-import { Excalidraw, restore, serializeAsJSON } from "@excalidraw/excalidraw";
+import { restore, serializeAsJSON } from "@excalidraw/excalidraw";
 import axios from "axios";
 import { use, useEffect, useState } from "react";
 //@ts-ignore
@@ -8,8 +8,14 @@ import "@excalidraw/excalidraw/index.css";
 //@ts-ignore
 import "@/app/excalidrawOverrides.css";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import DashboardButton from "@/app/components/DashboardButton";
+import dynamic from "next/dynamic";
+
+
+const Excalidraw = dynamic(
+  async () => (await import("@excalidraw/excalidraw")).Excalidraw,
+  { ssr: false }, 
+);
 
 const UIOptions = {
   canvasActions: {
@@ -22,6 +28,7 @@ const UIOptions = {
     saveAsImage: false,
   },
 };
+
 
 function page({ params }: { params: Promise<{ id: string }> }) {
   const [excalidrawAPI, setExcalidrawAPI] =
@@ -106,6 +113,11 @@ function page({ params }: { params: Promise<{ id: string }> }) {
     router.push("/dashboard");
   };
 
+  const handleClearScene = () =>{
+    if (!excalidrawAPI) return;
+    excalidrawAPI.resetScene();
+  }
+
   console.log("current loading state", loading);
   return (
     <div className="flex h-screen bg-black items-center justify-center flex-col gap-4 relative">
@@ -117,6 +129,12 @@ function page({ params }: { params: Promise<{ id: string }> }) {
           }}
           renderTopRightUI={() => (
             <div className="flex gap-2 items-center">
+              <button
+                onClick={() => handleClearScene()}
+                className=" bg-[#232329] text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
+              >
+                Clear Board
+              </button>
               <button
                 onClick={() => setConfirmDeleteModal(true)}
                 className=" bg-[#232329] text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"

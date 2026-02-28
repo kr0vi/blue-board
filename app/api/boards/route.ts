@@ -21,9 +21,9 @@ export async function GET() {
     },
   });
   if (!boards || boards.length === 0) {
-    return NextResponse.json({ error: "Boards not found" }, { status: 404 });
+    return NextResponse.json({ error: "Boards not found",errorCode:"bnf_001" }, { status: 201 });
   }
-  return NextResponse.json(boards);
+  return NextResponse.json(boards);   
 }
 
 export async function POST(request: NextRequest) {
