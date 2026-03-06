@@ -16,7 +16,7 @@ function CreateScene() {
 
   return (
     <button
-      className="flex items-center gap-3 px-6 py-3 bg-white rounded-lg cursor-pointer border border-amber-50/0 hover:border-[#b3afff] transition-all duration-200  text-black"
+      className="flex items-center gap-3 px-6 py-3 bg-white  rounded-lg cursor-pointer border border-amber-50/0 hover:border-[#b3afff] transition-all duration-200  text-black"
       onClick={handleClick}
     >
       <div className="w-8 h-8 rounded-full bg-[#b3afff] flex items-center justify-center">

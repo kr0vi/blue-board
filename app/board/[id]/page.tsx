@@ -11,10 +11,9 @@ import { useRouter } from "next/navigation";
 import DashboardButton from "@/app/components/DashboardButton";
 import dynamic from "next/dynamic";
 
-
 const Excalidraw = dynamic(
   async () => (await import("@excalidraw/excalidraw")).Excalidraw,
-  { ssr: false }, 
+  { ssr: false },
 );
 
 const UIOptions = {
@@ -28,7 +27,6 @@ const UIOptions = {
     saveAsImage: false,
   },
 };
-
 
 function page({ params }: { params: Promise<{ id: string }> }) {
   const [excalidrawAPI, setExcalidrawAPI] =
@@ -113,10 +111,36 @@ function page({ params }: { params: Promise<{ id: string }> }) {
     router.push("/dashboard");
   };
 
-  const handleClearScene = () =>{
+  const handleClearScene = () => {
     if (!excalidrawAPI) return;
     excalidrawAPI.resetScene();
-  }
+  };
+
+  const handleAutosave = async (elements: any, appState: any, files: any) => {
+    if (!excalidrawAPI) return;
+    const json = serializeAsJSON(
+      elements,
+      appState,
+      files,
+      "database", // or "database"
+    );
+    await axios.put("/api/boards/" + id, {
+      title: boardName,
+      newSceneJson: json,
+    });
+    console.log("autosaved scene");
+  };
+
+  const debounce = (fn: any) => {
+    let timerId: any;
+    return function (...args: any[]) {
+      clearTimeout(timerId);
+      timerId = setTimeout(() => {
+        fn(...args);
+      }, 3000);
+    };
+  };
+  const debouncedAutosave = debounce(handleAutosave);
 
   console.log("current loading state", loading);
   return (
@@ -127,24 +151,34 @@ function page({ params }: { params: Promise<{ id: string }> }) {
           excalidrawAPI={(api) => {
             setExcalidrawAPI(api);
           }}
+          onChange={(elements, appState, files) => {
+            if (
+              boardName.trim().length === 0 ||
+              confirmDeleteModal ||
+              savingModal ||
+              loading
+            )
+              return;
+            debouncedAutosave(elements, appState, files);
+          }}
           renderTopRightUI={() => (
             <div className="flex gap-2 items-center">
               <button
                 onClick={() => handleClearScene()}
-                className=" bg-[#232329] text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
+                className=" bg-[#232329] text-white rounded-lg px-4 cursor-pointer py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
               >
                 Clear Board
               </button>
               <button
                 onClick={() => setConfirmDeleteModal(true)}
-                className=" bg-[#232329] text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
+                className=" bg-[#232329] text-white rounded-lg px-4 cursor-pointer py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
               >
                 Delete Board
               </button>
 
               <button
                 onClick={() => setSavingModal(true)}
-                className=" bg-[#232329] text-white rounded-lg px-4 py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
+                className=" bg-[#232329] text-white rounded-lg px-4 cursor-pointer py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
               >
                 Save Board
               </button>
@@ -217,13 +251,13 @@ function page({ params }: { params: Promise<{ id: string }> }) {
               <div className="flex gap-3 justify-end">
                 <button
                   onClick={() => setConfirmDeleteModal(false)}
-                  className="bg-[#36363f] text-white rounded px-4 py-2 text-sm hover:bg-[#45454f] transition-colors"
+                  className="bg-[#36363f] text-white rounded px-4 cursor-pointer py-2 text-sm hover:bg-[#45454f] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleDeleteScene}
-                  className="bg-[#452020] text-white rounded px-4 py-2 text-sm hover:bg-[#572525] cursor-pointer transition-colors font-medium"
+                  className="bg-[#452020] text-white rounded px-4  py-2 text-sm hover:bg-[#572525] cursor-pointer transition-colors font-medium"
                 >
                   Delete
                 </button>
