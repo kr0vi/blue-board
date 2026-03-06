@@ -54,11 +54,14 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       setBoardName(data.title);
       localStorage.setItem("board_" + id, data.sceneJson);
       // console.log("fetching board data success");
-    };
+    }; 
 
+     if (currenSceneJson) {
+      return;
+     }
     fetchScene();
     // console.log("sceneJson updated with", currenSceneJson);
-  }, []);
+  }, [id]);
 
   // use effect for updating excalidraw scene when fetched data is available
   useEffect(() => {
