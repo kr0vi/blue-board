@@ -1,19 +1,15 @@
 "use client";
-// import { Excalidraw } from "@excalidraw/excalidraw";
+import { Excalidraw, exportToCanvas } from "@excalidraw/excalidraw";
 //@ts-ignore
 import "@excalidraw/excalidraw/index.css";
 import { newBoard } from "../lib/newBoard";
-import React from "react";
+import React, { useState } from "react";
 import { ExcalidrawImperativeAPI } from "@excalidraw/excalidraw/types";
 
-
-
 function page() {
-
-  const [api,setApi] = React.useState<ExcalidrawImperativeAPI |null>(null);
-  const sceneJson = {...newBoard};
-
-
+  const [canvasUrl, setCanvasUrl] = useState(null);
+  const [excalidrawAPI, setExcalidrawAPI] =
+    useState<null | ExcalidrawImperativeAPI>(null);
 
   const UIOptions = {
     canvasActions: {
@@ -27,19 +23,38 @@ function page() {
     },
   };
   return (
-    <div className="flex h-screen bg-black items-center justify-center flex-col gap-4 relative">
-      <div className="w-[100%] h-[900%] custom-styles">
-        {/* <Excalidraw
-          UIOptions={UIOptions}
-          excalidrawAPI={(ap)=>setApi(ap)}
-          
-          // @ts-ignore
-          initialData={sceneJson}
-          // theme="dark"
-        /> */}
-        route for testing purposes of new features
+    <>
+      <button
+        className="custom-button"
+        onClick={async () => {
+          if (!excalidrawAPI) {
+            return;
+          }
+          const elements = excalidrawAPI.getSceneElements();
+          if (!elements || !elements.length) {
+            return;
+          }
+          const canvas = await exportToCanvas({
+            elements,
+            appState: {
+              ...excalidrawAPI.getAppState(),
+            },
+            getDimensions: () => {
+              return { width: 350, height: 350,scale:0.6 };
+            },
+          });
+          setCanvasUrl(canvas.toDataURL());
+        }}
+      >
+        Export to Canvas
+    </button>
+      <div>
+        <img src={canvasUrl} alt="" />
       </div>
-    </div>
+      <div style={{ height: "400px" }}>
+        <Excalidraw excalidrawAPI={(api) => setExcalidrawAPI(api)} />
+      </div>
+    </>
   );
 }
 

@@ -2,27 +2,30 @@
 import { Trash2 } from "lucide-react";
 import Link from "next/link";
 import { getRelativeTime } from "../lib/timeUtils";
+import { useState } from "react";
 
 interface BoardCardProps {
   id: string;
   title: string;
   lastEdited: string;
+  canvasUrl: string;
 }
 
-export function BoardCard({ id, title, lastEdited }: BoardCardProps) {
+export function BoardCard({ id, title, lastEdited, canvasUrl }: BoardCardProps) {
   ``;
   return (
     <Link
       href={`/board/${id}`}
       className="block rounded-lg hover:border-[#b3afff] border-[#b3afff]/0 transition-all duration-200    border-2 overflow-hidden p-4"
     >
-      <div className="relative aspect-4/3 overflow-hidden flex items-center justify-center ">
-        <div className="bg-[#b3afff]/30 w-[90%] h-[90%] rounded-lg relative flex items-center justify-center">
-          <div className=" mx-auto w-[90%]">
-            <h3 className="font-semibold text-center text-gray-900 mb-1">
-              {title}
-            </h3>
-            <p className="text-xs text-gray-800 text-center">
+      <div className="relative aspect-4/3 overflow-hidden flex items-center justify-between flex-col bg-blue-300 ">
+        <div className=" w-full flex-1">
+        <img src={canvasUrl} alt="" />
+        </div>
+        <div className="bg-[#b3afff]/30 rounded-lg relative  w-full ">
+          <div className="px-3">
+            <h3 className="font-semibold text- text-gray-900 mb-1">{title}</h3>
+            <p className="text-xs text-gray-800 text-">
               Last edited: {getRelativeTime(lastEdited)}
             </p>
           </div>
