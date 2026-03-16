@@ -29,3 +29,10 @@ model Board {
   createdAt DateTime @default(now())
   owner     User     @relation(fields: [ownerId], references: [clerkId])
 }
+
+model publicBoard {
+  id        String   @id @default(uuid())
+  title     String   @default("Untitled")
+  sceneJson String
+  createdAt DateTime @default(now())
+}

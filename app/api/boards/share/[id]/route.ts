@@ -27,15 +27,15 @@ export async function POST(
       { status: 404 },
     );
   }
-  // const boardAdded = await prisma.sharedBoard.create({
-  //     data:{
-  //         getBoard.sceneJson,
-  //         getBoard.title,
-  //     }
-  // })
+  const boardAdded = await prisma.publicBoard.create({
+    data: {
+      sceneJson: getBoard.sceneJson,
+      title: getBoard.title,
+    },
+  });
   return NextResponse.json({
     success: true,
     message: "board shared successfully",
-    data: { link: "testlinkhere" },
+    data: { link: `${process.env.NEXT_PUBLIC_BASE_URL}/share/${boardAdded.id}` },
   });
 }
