@@ -143,6 +143,9 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       }, 3000);
     };
   };
+
+  const handleShareScene = ()=>{}
+
   const debouncedAutosave = debounce(handleAutosave);
 
   console.log("current loading state", loading);
@@ -154,34 +157,22 @@ function page({ params }: { params: Promise<{ id: string }> }) {
           excalidrawAPI={(api) => {
             setExcalidrawAPI(api);
           }}
-          onChange={(elements, appState, files) => {
-            if (
-              boardName.trim().length === 0 ||
-              confirmDeleteModal ||
-              savingModal ||
-              loading
-            )
-              return;
-            debouncedAutosave(elements, appState, files);
-          }}
+          // onChange={(elements, appState, files) => {
+          //   if (
+          //     boardName.trim().length === 0 ||
+          //     confirmDeleteModal ||
+          //     savingModal ||
+          //     loading
+          //   )
+          //     return;
+          //   debouncedAutosave(elements, appState, files);
+          // }}
           renderTopRightUI={() => (
             <div className="flex gap-2 items-center">
-              <button
-                onClick={() => handleClearScene()}
-                className=" bg-[#232329] text-white rounded-lg px-4 cursor-pointer py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
-              >
-                Clear Board
-              </button>
-              <button
-                onClick={() => setConfirmDeleteModal(true)}
-                className=" bg-[#232329] text-white rounded-lg px-4 cursor-pointer py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
-              >
-                Delete Board
-              </button>
-
+              
               <button
                 onClick={() => setSavingModal(true)}
-                className=" bg-[#232329] text-white rounded-lg px-4 cursor-pointer py-2 text-sm hover:bg-[#36363f] transition-colors duration-100"
+                className=" bg-[#232329] text-white rounded-lg px-4 cursor-pointer py-2.5 text-sm hover:bg-[#36363f] transition-colors duration-100"
               >
                 Save Board
               </button>
@@ -190,7 +181,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
 
           // theme="dark"
         />
-        <DashboardButton />
+        <DashboardButton props = {{handleClearScene,handleDeleteScene,handleShareScene}} />
         {savingModal && (
           <>
             {/* Modal Backdrop */}
