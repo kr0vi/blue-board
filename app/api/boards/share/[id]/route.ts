@@ -18,7 +18,7 @@ export async function POST(
   const getBoard = await prisma.board.findFirst({
     where: {
       id: boardId,
-      userId,
+      ownerId: userId,
     },
   });
   if (!getBoard) {
