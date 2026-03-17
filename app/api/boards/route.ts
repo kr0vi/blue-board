@@ -1,6 +1,7 @@
 import { requireUser } from "@/app/lib/auth";
 import { newBoard } from "@/app/lib/newBoard";
 import { prisma } from "@/app/lib/prisma";
+import slugGenerator from "@/app/lib/slugs";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET() {
@@ -21,9 +22,12 @@ export async function GET() {
     },
   });
   if (!boards || boards.length === 0) {
-    return NextResponse.json({ error: "Boards not found",errorCode:"bnf_001" }, { status: 201 });
+    return NextResponse.json(
+      { error: "Boards not found", errorCode: "bnf_001" },
+      { status: 201 },
+    );
   }
-  return NextResponse.json(boards);   
+  return NextResponse.json(boards);
 }
 
 export async function POST(request: NextRequest) {
@@ -31,6 +35,24 @@ export async function POST(request: NextRequest) {
 
   if (!userId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  let flag = false;
+  let slug = "";
+  while (!flag) {
+    slug = slugGenerator();
+    const alreadyExists = await prisma.slugs.findFirst({
+      where: {
+        slug,
+      },
+    });
+    if (!alreadyExists) {
+      flag = true;
+      await prisma.slugs.create({
+        data: {
+          slug,
+        },
+      });
+    }
   }
 
   const newBoardRec = await prisma.board.create({
@@ -40,6 +62,7 @@ export async function POST(request: NextRequest) {
         ...newBoard,
       }),
       title: "New Board",
+      slug,
     },
   });
   return NextResponse.json({ id: newBoardRec.id });
