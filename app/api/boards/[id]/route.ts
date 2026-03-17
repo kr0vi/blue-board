@@ -8,7 +8,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { userId } = await requireUser();
-  const { id } = await params;
+  const { id:slug } = await params;
 
   if (!userId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -16,7 +16,7 @@ export async function GET(
   const foundBoard = await prisma.board.findFirst({
     where: {
       ownerId: userId,
-      id: id,
+      slug
     },
   });
   if (!foundBoard) {
@@ -35,7 +35,7 @@ export async function PUT(
 ) {
   const { userId } = await requireUser();
   const { title, newSceneJson } = await req.json();
-  const { id } = await params;
+  const { id:slug } = await params;
 
   if (!userId) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -48,7 +48,7 @@ export async function PUT(
   await prisma.board.update({
     where: {
       ownerId: userId,
-      id: id,
+      slug,
     },
     data: {
       sceneJson: newSceneJson,
@@ -61,15 +61,15 @@ export async function PUT(
 
 export async function DELETE(req:NextRequest,{params}:{params:Promise<{id:string}>}){
   const { userId } = await requireUser();
-  const { id } = await params;
+  const { id:slug } = await params;
   if(!userId){
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   await prisma.board.delete({
-    where:{
-      id,
+    where: {
+      slug,
       ownerId: userId,
-    }
-  })
+    },
+  });
   return NextResponse.json({ message: "board deleted" }, { status: 200 });
 }

@@ -5,22 +5,22 @@ import { getRelativeTime } from "../lib/timeUtils";
 import { useState } from "react";
 
 interface BoardCardProps {
-  id: string;
   title: string;
   lastEdited: string;
-  canvasUrl: string;
+  canvasUrl?: string;
+  slug: string;
 }
 
-export function BoardCard({ id, title, lastEdited, canvasUrl }: BoardCardProps) {
+export function BoardCard({  title, lastEdited, canvasUrl,slug }: BoardCardProps) {
   ``;
   return (
     <Link
-      href={`/board/${id}`}
+      href={`/board/${slug}`}
       className="block rounded-lg hover:border-[#b3afff] border-[#b3afff]/0 transition-all duration-200    border-2 overflow-hidden p-4"
     >
       <div className="relative aspect-4/3 overflow-hidden flex items-center justify-between flex-col bg-blue-300 ">
         <div className=" w-full flex-1">
-        <img src={canvasUrl} alt="" />
+        <img src={canvasUrl || "hello.png"} alt="preview here" />
         </div>
         <div className="bg-[#b3afff]/30 rounded-lg relative  w-full ">
           <div className="px-3">

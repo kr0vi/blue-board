@@ -22,6 +22,7 @@ interface Board {
   sceneJson: string;
   updatedAt: string;
   title: string;
+  slug: string;
 }
 
 function DashboardGrid() {
@@ -56,7 +57,7 @@ function DashboardGrid() {
   }
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {boards.length === 0 ? (  
+      {boards.length === 0 ? (
         <div className="col-span-full text-center text-gray-500 py-12">
           No boards available
         </div>
@@ -64,11 +65,12 @@ function DashboardGrid() {
         boards.map((board) => (
           <BoardCard
             key={board.id}
-            id={board.id}
+            slug={board.slug}
             title={board.title}
             lastEdited={board.updatedAt}
-        />
-      )))}
+          />
+        ))
+      )}
     </div>
   );
 }

@@ -10,8 +10,8 @@ function CreateScene() {
 
   const handleClick = async () => {
     const { data } = await axios.post("/api/boards");
-    const boardId = data.id;
-    router.push("/board/"+boardId);
+    const boardSlug = data.slug;
+    router.push("/board/"+boardSlug);
   };
 
   return (

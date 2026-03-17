@@ -37,14 +37,14 @@ function page({ params }: { params: Promise<{ id: string }> }) {
   const [confirmDeleteModal, setConfirmDeleteModal] = useState(false);
   const [boardName, setBoardName] = useState("");
   const router = useRouter();
-  const id = use(params).id;
+  const boardSlug = use(params).id;
 
   // use effect for fetching board data on page load
   useEffect(() => {
     // console.log("fetching board data");
 
     const fetchScene = async () => {
-      const { data } = await axios.get("/api/boards/" + id);
+      const { data } = await axios.get("/api/boards/" + boardSlug);
       if (data.status !== 200) {
         console.error("board not found");
         return;
@@ -52,16 +52,16 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       // console.log("fetched scene json", data.sceneJson);
       setCurrentSceneJson(data.sceneJson);
       setBoardName(data.title);
-      localStorage.setItem("board_" + id, data.sceneJson);
+      // localStorage.setItem("board_" + id, data.sceneJson);
       // console.log("fetching board data success");
-    }; 
+    };
 
-     if (currenSceneJson) {
+    if (currenSceneJson) {
       return;
-     }
+    }
     fetchScene();
     // console.log("sceneJson updated with", currenSceneJson);
-  }, [id]);
+  }, [boardSlug]);
 
   // use effect for updating excalidraw scene when fetched data is available
   useEffect(() => {
@@ -102,7 +102,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       "database", // or "database"
     );
     // console.log("saving scene json", json);
-    await axios.put("/api/boards/" + id, {
+    await axios.put("/api/boards/" + boardSlug, {
       title,
       newSceneJson: json,
     });
@@ -110,7 +110,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
   };
 
   const handleDeleteScene = async () => {
-    await axios.delete("/api/boards/" + id);
+    await axios.delete("/api/boards/" + boardSlug);
     router.push("/dashboard");
   };
 
@@ -127,7 +127,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       files,
       "database", // or "database"
     );
-    await axios.put("/api/boards/" + id, {
+    await axios.put("/api/boards/" + "testing-slug", {
       title: boardName,
       newSceneJson: json,
     });
@@ -145,7 +145,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
   };
 
   const handleShareScene = async ()=>{
-    const {data} =await axios.post("/api/boards/share/" + id);
+    const {data} =await axios.post("/api/boards/share/" + "testing-slug");
     if(data.success){
       navigator.clipboard.writeText(data.data.link);
       alert("Shareable link copied to clipboard!");

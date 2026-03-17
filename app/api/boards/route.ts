@@ -19,6 +19,7 @@ export async function GET() {
       sceneJson: true,
       updatedAt: true,
       title: true,
+      slug: true,
     },
   });
   if (!boards || boards.length === 0) {
@@ -65,5 +66,5 @@ export async function POST(request: NextRequest) {
       slug,
     },
   });
-  return NextResponse.json({ id: newBoardRec.id });
+  return NextResponse.json({ slug: newBoardRec.slug });
 }
