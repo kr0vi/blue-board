@@ -21,6 +21,9 @@ export async function GET() {
       title: true,
       slug: true,
     },
+    orderBy:{
+      updatedAt: "desc"
+    }
   });
   if (!boards || boards.length === 0) {
     return NextResponse.json(
