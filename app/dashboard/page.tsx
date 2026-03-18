@@ -3,41 +3,31 @@ import { UserButton } from "@clerk/nextjs";
 import { currentUser } from "@clerk/nextjs/server";
 import DashboardGrid from "../components/DashboardGrid";
 import CreateScene from "../components/CreateScene";
+import { Cormorant_Garamond } from "next/font/google";
+
+const displaySerif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+});
 
 export default async function DashboardPage() {
   const firstName = (await currentUser())?.firstName || "Unknown";
   return (
-    <div className="min-h-screen bg-[#f2f2f9] text-black">
-      {/* Main Content */}
-      <main className="p-8 max-w-7xl mx-auto">
-        <div className="">
-          <div className=" flex items-start justify-between mb-8 p-6 rounded-lg">
-            {/* Private Header */}
-            <div className="mb-8 ">
-              {/* <PrivateHeader /> */}
-              <div className="mb-8">
-                <div className="flex items-center gap-2 mb-2">
-                  <Lock className="w-6 h-6 text-gray-700" />
-                  <h1 className="text-3xl font-bold text-gray-900">Private</h1>
-                </div>
-                <p className="text-gray-600 text-sm">
-                  Only you can access these boards, no one else in the world can
-                  see them :)
-                  <br />
-                  Create by clicking the Add button, in top Right
-                </p>
-              </div>
-              {/* Create Scene Button */}
-             <CreateScene></CreateScene>
-            </div>
-            <div className="flex items-center gap-2 mb-2">
-              <h3 className="text-lg font-semibold">Hi, {firstName}</h3>
-              <UserButton></UserButton>
-            </div>
-          </div>
-          {/* Boards Grid */}
-          <DashboardGrid></DashboardGrid>
+    <div className="min-h-screen bg-[#e7e4f4] text-[#19172a] relative overflow-hidden">
+      <main className="relative max-w-6xl mx-auto px-6 pt-14 pb-20">
+        <div className="my-15  flex justify-center items-center gap-2 text-sm text-[#2f2a45]">
+          <p>Hi, {firstName}</p>
+          <UserButton />
         </div>
+        <div className="mb-6">
+          <h2 className="text-xl md:text-2xl font-semibold text-[#1f1a35]">
+            Your Boards
+          </h2>
+          <p className="text-sm text-[#423d59] mt-2">
+            Open a board to continue where you left off.
+          </p>
+        </div>
+        <DashboardGrid />
       </main>
     </div>
   );

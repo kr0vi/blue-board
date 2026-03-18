@@ -11,21 +11,32 @@ interface BoardCardProps {
   slug: string;
 }
 
-export function BoardCard({  title, lastEdited, canvasUrl,slug }: BoardCardProps) {
+export function BoardCard({
+  title,
+  lastEdited,
+  canvasUrl,
+  slug,
+}: BoardCardProps) {
   ``;
   return (
     <Link
       href={`/board/${slug}`}
-      className="block rounded-lg hover:border-[#b3afff] border-[#b3afff]/0 transition-all duration-200    border-2 overflow-hidden p-4"
+      className="block rounded-2xl border border-transparent hover:border-[#a798ee] transition-all duration-200 overflow-hidden p-3"
     >
-      <div className="relative aspect-4/3 overflow-hidden flex items-center justify-between flex-col bg-blue-300 ">
-        <div className=" w-full flex-1">
-        <img src={canvasUrl || "hello.png"} alt="preview here" />
+      <div className="relative aspect-4/3 overflow-hidden flex items-center justify-between flex-col rounded-xl bg-[#edeaf8]">
+        <div className="w-full flex-1 grid place-items-center p-3">
+          {/* <img
+            className="max-h-full w-full rounded-lg border border-[#ddd8ec] object-cover"
+            src={canvasUrl || "hello.png"}
+            alt="Board preview"
+          /> */}
         </div>
-        <div className="bg-[#b3afff]/30 rounded-lg relative  w-full ">
+        <div className="bg-[#ddd8ef]/70 rounded-lg relative w-full">
           <div className="px-3">
-            <h3 className="font-semibold text- text-gray-900 mb-1">{title}</h3>
-            <p className="text-xs text-gray-800 text-">
+            <h3 className="font-semibold text-[#211d33] mb-1 truncate">
+              {title}
+            </h3>
+            <p className="text-xs text-[#3b3552]">
               Last edited: {getRelativeTime(lastEdited)}
             </p>
           </div>
