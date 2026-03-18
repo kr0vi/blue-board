@@ -1,14 +1,9 @@
-import { Lock } from "lucide-react";
+import Link from "next/link";
 import { UserButton } from "@clerk/nextjs";
 import { currentUser } from "@clerk/nextjs/server";
 import DashboardGrid from "../components/DashboardGrid";
 import CreateScene from "../components/CreateScene";
-import { Cormorant_Garamond } from "next/font/google";
 
-const displaySerif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-});
 
 export default async function DashboardPage() {
   const firstName = (await currentUser())?.firstName || "Unknown";
@@ -19,15 +14,23 @@ export default async function DashboardPage() {
           <p>Hi, {firstName}</p>
           <UserButton />
         </div>
-        <div className="mb-6">
-          <h2 className="text-xl md:text-2xl font-semibold text-[#1f1a35]">
-            Your Boards
-          </h2>
-          <p className="text-sm text-[#423d59] mt-2">
-            Open a board to continue where you left off.
-          </p>
+        <div className="mb-6 flex items-center justify-between">
+          <div>
+            <h2 className="text-xl md:text-2xl font-semibold text-[#1f1a35]">
+              Your Boards
+            </h2>
+            <p className="text-sm text-[#423d59] mt-2">
+              Open a board to continue where you left off.
+            </p>
+          </div>
+          <div>
+            <CreateScene></CreateScene>
+          </div>
         </div>
         <DashboardGrid />
+        <div className="my-15  flex justify-center items-center gap-2 text-sm text-[#2f2a45]">
+          <Link href="/">Back To Home</Link>
+        </div>
       </main>
     </div>
   );

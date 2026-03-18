@@ -21,7 +21,7 @@ function CreateScene() {
       <div className="w-7 h-7 rounded-full bg-[#d8d4ef] group-hover:bg-[#c9c4e9] transition-colors flex items-center justify-center">
         <Plus className="w-5 h-5 text-black" />
       </div>
-      <span className="text-sm md:text-base">Try it now</span>
+      <span className="text-sm md:text-base">New Board</span>
     </button>
   );
 }
