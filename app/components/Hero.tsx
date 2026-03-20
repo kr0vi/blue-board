@@ -100,11 +100,12 @@ export function Hero() {
         </h1>
 
         {/* Subheading */}
-        <p className="mt-36 max-w-2/3 mx-auto text-[20px] leading-7 tracking-wider ">
+        <p className="mt-36 w-[60%] mx-auto text-[20px] leading-7 tracking-wider ">
           <span className="font-semibold">Blue Board</span> is a digital
           whiteboard for thinking, sketching, and building ideas visually. It
           gives your thoughts a space to breathe where rough ideas turn into
-          clear structures.
+          clear structures. and building ideas<br/> visually. It gives your thoughts
+          a space
         </p>
 
         {/* Radial seal */}
