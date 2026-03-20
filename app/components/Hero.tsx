@@ -45,14 +45,22 @@ function LaptopPlaceholder() {
 function RadiantSeal() {
   return (
     <div className="h-36">
-        <img src="/sun.png"  className="w-full h-full" />
-       </div>
+      <img src="/sun.png" className="w-full h-full" />
+    </div>
   );
 }
 
 export function Hero() {
   return (
-    <section className="min-h-screen  overflow-hidden flex flex-col items-center justify-center md:px-6 py-10 md:pt-30">
+    <section className="min-h-screen relative bg-[#E0DFFF]  overflow-hidden flex flex-col items-center justify-center md:px-6 py-10 md:pt-30">
+      <div
+        className="pointer-events-none absolute inset-0 
+             bg-[url(/overlay.png)]
+              bg-cover bg-center
+              mix-blend-multiply
+              opacity-20
+              "
+      ></div>
       <div className="flex flex-col items-center  text-center  w-screen ">
         {/* Brand line */}
         <div className=" flex flex-wrap justify-center gap-4">
