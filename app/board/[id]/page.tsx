@@ -175,10 +175,9 @@ function page({ params }: { params: Promise<{ id: string }> }) {
           // }}
           renderTopRightUI={() => (
             <div className="flex gap-2 items-center">
-              
               <button
                 onClick={() => setSavingModal(true)}
-                className=" bg-[#232329] text-white rounded-lg px-4 cursor-pointer py-2.5 text-sm hover:bg-[#36363f] transition-colors duration-100"
+                className=" bg-[#ffffff00] backdrop-blur-sm border border-[#49494da6] text-white rounded-lg px-4 cursor-pointer py-2.5 text-sm hover:bg-[#36363f] transition-colors duration-100"
               >
                 Save Board
               </button>
@@ -187,7 +186,9 @@ function page({ params }: { params: Promise<{ id: string }> }) {
 
           // theme="dark"
         />
-        <DashboardButton props = {{handleClearScene,handleDeleteScene,handleShareScene}} />
+        <DashboardButton
+          props={{ handleClearScene, handleDeleteScene, handleShareScene }}
+        />
         {savingModal && (
           <>
             {/* Modal Backdrop */}
@@ -196,7 +197,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
               onClick={() => setSavingModal(false)}
             />
             {/* Save Modal */}
-            <div className="bg-[#232329] rounded-lg w-[400px] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 p-6 shadow-2xl border border-[#36363f]">
+            <div className="bg-[#ffffff00] backdrop-blur-sm border border-[#49494da6] rounded-lg w-[400px] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 p-6 shadow-2xl">
               <h2 className="text-white text-lg font-medium mb-4">
                 Save Board
               </h2>

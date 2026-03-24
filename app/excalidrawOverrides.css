@@ -5,3 +5,14 @@
 .excalidraw .sidebar-trigger {
   display: none !important;
 }
+
+.excalidraw .Island{
+  background-color: #ffffff00 !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid #49494d4d !important;
+}
+.excalidraw .help-icon{
+  background-color: #ffffff00 !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid #49494d4d !important;
+}

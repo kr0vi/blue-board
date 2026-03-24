@@ -58,7 +58,7 @@ export function Hero() {
              bg-[url(/overlay.png)]
               bg-cover bg-center
               mix-blend-multiply
-              opacity-20
+              opacity-10
               "
       ></div>
       <div className="flex flex-col items-center  text-center  w-screen ">

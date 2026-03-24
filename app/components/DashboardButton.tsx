@@ -10,7 +10,7 @@ function DashboardButton({props}:{props:{handleClearScene:()=>void,handleDeleteS
     <>
       <div className="absolute flex items-center justify-center gap-3 top-5 left-5 select-none z-100 ">
         <div
-          className="bg-[#232329] cursor-pointer p-2 rounded-lg text-[#8c8c95] text-sm hover:bg-[#36363f] transition-colors duration-100"
+          className="bg-[#ffffff00] backdrop-blur-sm border border-[#49494da6] cursor-pointer p-2 rounded-lg text-[#8c8c95] text-sm hover:bg-[#36363f] transition-colors duration-100"
           onClick={() => {
             setIsOpen(!isOpen);
           }}
@@ -33,13 +33,13 @@ function DashboardButton({props}:{props:{handleClearScene:()=>void,handleDeleteS
         </div>
 
         <Link href="/dashboard">
-          <button className=" bg-[#232329] cursor-pointer  text-gray-100 rounded-lg px-4 py-2.5 text-sm hover:bg-[#36363f] transition-colors duration-100">
+          <button className=" bg-[#ffffff00] backdrop-blur-sm border border-[#49494da6] cursor-pointer  text-gray-100 rounded-lg px-4 py-2.5 text-sm hover:bg-[#36363f] transition-colors duration-100">
             Dashboard
           </button>
         </Link>
       </div>
       {isOpen && (
-        <div className="absolute top-18 rounded-lg left-5 z-100 bg-[#232329]  flex flex-col items-start py-3 px-3 w-38 justify-evenly   gap-2">
+        <div className="absolute top-18 rounded-lg left-5 z-100 bg-[#ffffff00] backdrop-blur-sm border border-[#49494da6]  flex flex-col items-start py-3 px-3 w-38 justify-evenly   gap-2">
           <div
             className="flex items-center gap-2 cursor-pointer  w-full pb-2"
             onClick={props?.handleClearScene}
