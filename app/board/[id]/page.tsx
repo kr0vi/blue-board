@@ -145,7 +145,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
   };
 
   const handleShareScene = async ()=>{
-    const {data} =await axios.post("/api/boards/share/" + "testing-slug");
+    const {data} =await axios.post("/api/boards/share/" + boardSlug);
     if(data.success){
       navigator.clipboard.writeText(data.data.link);
       alert("Shareable link copied to clipboard!");
