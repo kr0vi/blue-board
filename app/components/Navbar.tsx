@@ -3,13 +3,13 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <nav className="w-full bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
+    <nav className="w-full border-b border-black/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
             <Link
               href="/"
-              className="text-xl font-bold text-zinc-900 dark:text-white"
+              className="text-xl font-bold text-zinc-900 "
             >
               Blue Board
             </Link>
@@ -17,20 +17,20 @@ export default function Navbar() {
           <div className="flex items-center gap-6">
             <Link
               href="/"
-              className="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white"
+              className="text-zinc-700  hover:text-zinc-900 "
             >
               Home
             </Link>
             <Link
               href="/dashboard"
-              className="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white"
+              className="text-zinc-700 hover:text-zinc-900"
             >
               Dashboard
             </Link>
             <SignedOut>
               <Link
                 href="/login"
-                className="text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white"
+                className="text-zinc-700 hover:text-zinc-900"
               >
                 Login
               </Link>
