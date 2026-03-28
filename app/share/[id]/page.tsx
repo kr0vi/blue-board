@@ -14,6 +14,8 @@ const Excalidraw = dynamic(
   { ssr: false },
 );
 
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://blue.krovi.dev";
+
 function page({ params }: { params: Promise<{ id: string }> }) {
   const [initialData, setInitialData] = useState(null);
   const [title, setTitle] = useState(null);
@@ -24,12 +26,12 @@ function page({ params }: { params: Promise<{ id: string }> }) {
   useEffect(() => {
     const fetchData = async () => {
       const { data } = await axios.get(
-        `${process.env.NEXT_PUBLIC_BASE_URL}/api/share/${boardSlug}`,
+        `${BASE_URL}/api/share/${boardSlug}`,
       );
       const init = JSON.parse(data.data.sceneJson);
       setInitialData(init);
       setTitle(data.data.title);
-      setShareUrl(`${process.env.NEXT_PUBLIC_BASE_URL}/share/${boardSlug}`);
+      setShareUrl(`${BASE_URL}/share/${boardSlug}`);
     };
     fetchData();
   }, [boardSlug]);
