@@ -47,7 +47,7 @@ export function Hero() {
           <SignedIn>
             <Link
               href="/dashboard"
-              className="bg-white text-[#1a1a1a] font-semibold px-8 py-3 rounded-lg hover:bg-white active:scale-95 transition-all duration-200 shadow-md"
+              className="bg-white/85 text-[#1a1a1a] font-semibold px-5 py-2 rounded-lg hover:bg-white  hover:-translate-y-2 hover:scale-105 active:scale-95 transition-all duration-200 shadow-md"
             >
               Dashboard
             </Link>
@@ -59,7 +59,7 @@ export function Hero() {
       <div className="mt-20 md:mt-32 w-full max-w-[80vw] mx-auto px-4 md:px-8 z-10 flex flex-col items-center">
         <div className="w-full h-[70vh] rounded-2xl overflow-hidden">
           {/* Wireframe lines placeholder for the App Architecture Image */}
-          <img src={"/preview.png"} className="w-full rounded-2xl border-2b border-white"></img>
+          <img src={"/preview.png"} className="w-full rounded-2xl border-2 border-white"></img>
         </div>
       </div>
     </section>
