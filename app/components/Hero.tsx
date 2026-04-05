@@ -1,136 +1,65 @@
 import Link from "next/link";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
-import { Nanum_Myeongjo } from "next/font/google";
-
-const displaySerif = Nanum_Myeongjo({
-  subsets: ["latin"],
-  weight: ["400", "700", "800"],
-});
-
-function HandPlaceholder({ side }: { side: "left" | "right" }) {
-  const sideClass = side === "left" ? "justify-start" : "justify-end";
-  if (side === "left") {
-    return (
-      <div className={`hidden md:flex w-1/3 ${sideClass}`}>
-        <div className="w-full">
-          <img
-            src="https://framerusercontent.com/images/UFeFs1r66VesObS3Y3NEJzWMSE.png?scale-down-to=1024&width=1494&height=1196"
-            alt=""
-          />
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div className={`hidden md:flex w-1/3 ${sideClass}`}>
-      <div className="w-full  ">
-        <img
-          className="w-full h-full object-contain"
-          src="https://framerusercontent.com/images/ZhelXMPzt5mXyXv98Fnk4fXAI.png?scale-down-to=1024&width=1206&height=1228"
-          alt=""
-        />
-      </div>
-    </div>
-  );
-}
-
-function LaptopPlaceholder() {
-  return (
-    <div className="">
-      <img src="/macbook.png" alt="" />
-    </div>
-  );
-}
-
-function RadiantSeal() {
-  return (
-    <div className="h-36">
-      <img src="/sun.png" className="w-full h-full" />
-    </div>
-  );
-}
 
 export function Hero() {
   return (
-    <section className="min-h-screen relative bg-[#E0DFFF]  overflow-hidden flex flex-col items-center justify-center md:px-6 py-10 md:pt-30">
-      <div
-        className="pointer-events-none absolute inset-0 
-             bg-[url(/overlay.png)]
-              bg-cover bg-center
-              mix-blend-multiply
-              opacity-10
-              "
-      ></div>
-      <div className="flex flex-col items-center  text-center  w-screen ">
-        {/* Brand line */}
-        <div className=" flex flex-wrap justify-center gap-4">
-          <SignedOut>
-            <Link
-              href="/sign-up"
-              className="group flex items-center gap-3 px-8 py-1.5 rounded-full border-2 border-[#2f2a45] hover:bg-white/70 transition-all duration-200 text-[#19172a]"
-            >
-              <span className="text-sm md:text-base">Try it now</span>
-            </Link>
-          </SignedOut>
-          <SignedIn>
-            <Link
-              href="/dashboard"
-              className="group flex items-center gap-3 px-8 py-1.5 rounded-full border-2 border-[#2f2a45] hover:bg-white/70 transition-all duration-200 text-[#19172a]"
-            >
-              <span className="text-sm md:text-base">Dashboard</span>
-            </Link>
-          </SignedIn>
-        </div>
-        {/* TODO: debug background for media container, remove after QA */}
-        <div className="mt-1 w-full ">
-          <div className="flex items-center  justify-between gap-4 md:gap-0  ">
-            <HandPlaceholder side="left" />
-            <LaptopPlaceholder />
-            <HandPlaceholder side="right" />
-          </div>
-        </div>
+    <section className="relative w-full flex flex-col items-center justify-start pt-16 md:pt-28 pb-0 overflow-hidden">
+      {/* Hero Content */}
+      <div className="relative w-full max-w-4xl mx-auto flex flex-col items-center z-10 px-6">
+        {/* Title & Floating Elements */}
+        <div className="relative flex justify-center items-center w-full lg:w-200">
+          {/* Left Placeholder Image (Mountain/Paper Shape) */}
+          <img
+            src={"/paper.png"}
+            className="absolute -left-5 -top-30 w-60   "
+          ></img>
 
-        {/* Headline */}
-        <h1
-          className={`${displaySerif.className} text-[#201b34] text-[96px] tracking-tighter leading-[1.2] `}
-        >
-          Starting with paper
-          <br />
-          is a thing of past
-        </h1>
+          <h1 className="text-[40px]  tracking-tighter font-medium text-center leading-[1.2] z-10 text-white">
+            Starting with paper <br />
+            is a thing of past
+          </h1>
+
+          {/* Right Placeholder Image (Sphere Shape) */}
+          <img
+            src={"/chrome-ball.png"}
+            className="absolute right-15 top-5 w-35    "
+          ></img>
+        </div>
 
         {/* Subheading */}
-        <p className="mt-36 w-[60%] mx-auto text-[20px] leading-7 tracking-wider ">
-          <span className="font-semibold">Blue Board</span> is a digital
-          whiteboard for thinking, sketching, and building ideas visually. It
-          gives your thoughts a space to breathe where rough ideas turn into
-          clear structures. and building ideas<br/> visually. It gives your thoughts
-          a space
+        <p className="mt-8 text-center text-white/60 w-2/3 mx-auto text-[16px]">
+          Blue Board is a digital whiteboard for thinking, sketching, and
+          building ideas visually. It gives your thoughts a space to
+          <br />
+          breathe where rough ideas tur
         </p>
 
-        {/* Radial seal */}
-        <div className="my-12">
-          <RadiantSeal />
-        </div>
-
-        {/* CTA buttons */}
-        <div className="mt-12 flex flex-wrap justify-center gap-4">
+        {/* CTA Button */}
+        <div className="mt-8 flex justify-center">
           <SignedOut>
             <Link
               href="/sign-up"
-              className="group flex items-center gap-3 px-8 py-1.5 rounded-full border-2 border-[#2f2a45] hover:bg-white/70 transition-all duration-200 text-[#19172a]"
+              className="bg-white/85 text-[#1a1a1a] font-semibold px-5 py-2 rounded-md hover:bg-white  hover:-translate-y-2 hover:scale-105 active:scale-95 transition-all duration-200 shadow-md"
             >
-              <span className="text-sm md:text-base">Try it now</span>
+              Try it Out
             </Link>
           </SignedOut>
           <SignedIn>
             <Link
               href="/dashboard"
-              className="group flex items-center gap-3 px-8 py-1.5 rounded-full border-2 border-[#2f2a45] hover:bg-white/70 transition-all duration-200 text-[#19172a]"
+              className="bg-white text-[#1a1a1a] font-semibold px-8 py-3 rounded-lg hover:bg-white active:scale-95 transition-all duration-200 shadow-md"
             >
-              <span className="text-sm md:text-base">Dashboard</span>
+              Dashboard
             </Link>
           </SignedIn>
+        </div>
+      </div>
+
+      {/* App Interface Visual / Placeholder Container */}
+      <div className="mt-20 md:mt-32 w-full max-w-[80vw] mx-auto px-4 md:px-8 z-10 flex flex-col items-center">
+        <div className="w-full h-[70vh] rounded-2xl overflow-hidden">
+          {/* Wireframe lines placeholder for the App Architecture Image */}
+          <img src={"/preview.png"} className="w-full rounded-2xl border-2b border-white"></img>
         </div>
       </div>
     </section>

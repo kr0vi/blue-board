@@ -1,0 +1,25 @@
+.excalidraw .dropdown-menu-button {
+  display: none !important;
+}
+
+.excalidraw .sidebar-trigger {
+  display: none !important;
+}
+
+.excalidraw .Island{
+  background-color: #ffffff00 !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid #49494d4d !important;
+}
+.excalidraw .help-icon{
+  background-color: #ffffff00 !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid #49494d4d !important;
+}
+
+.excalidraw .help-icon{
+    display: none !important;
+}
+.excalidraw .layer-ui__wrapper__footer {
+    display:  none !important;
+}
