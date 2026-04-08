@@ -7,13 +7,13 @@ export function getRelativeTime(timestamp: string): string {
   const now = new Date();
   const past = new Date(timestamp);
   const diffInMs = now.getTime() - past.getTime();
-  const diffInSeconds = Math.floor(diffInMs / 1000);
-  const diffInMinutes = Math.floor(diffInSeconds / 60);
-  const diffInHours = Math.floor(diffInMinutes / 60);
-  const diffInDays = Math.floor(diffInHours / 24);
-  const diffInWeeks = Math.floor(diffInDays / 7);
-  const diffInMonths = Math.floor(diffInDays / 30);
-  const diffInYears = Math.floor(diffInDays / 365);
+  const diffInSeconds = Math.ceil(diffInMs / 1000);
+  const diffInMinutes = Math.ceil(diffInSeconds / 60);
+  const diffInHours = Math.ceil(diffInMinutes / 60);
+  const diffInDays = Math.ceil(diffInHours / 24);
+  const diffInWeeks = Math.ceil(diffInDays / 7);
+  const diffInMonths = Math.ceil(diffInDays / 30);
+  const diffInYears = Math.ceil(diffInDays / 365);
 
   if (diffInSeconds < 60) {
     return diffInSeconds === 1

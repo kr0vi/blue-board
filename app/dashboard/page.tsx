@@ -1,36 +1,72 @@
-import Link from "next/link";
-import { UserButton } from "@clerk/nextjs";
-import { currentUser } from "@clerk/nextjs/server";
+"use client";
+
+import { Search } from "lucide-react";
 import DashboardGrid from "../components/DashboardGrid";
 import CreateScene from "../components/CreateScene";
+import { useState } from "react";
 
-
-export default async function DashboardPage() {
-  const firstName = (await currentUser())?.firstName || "Unknown";
+export default  function DashboardPage() {
+  const [activeTab, setActiveTab] = useState("your-boards");
+  
   return (
-    <div className="min-h-screen bg-[#e7e4f4] text-[#19172a] relative overflow-hidden">
-      <main className="relative max-w-6xl mx-auto px-6 pt-14 pb-20">
-        <div className="my-15  flex justify-center items-center gap-2 text-sm text-[#2f2a45]">
-          <p>Hi, {firstName}</p>
-          <UserButton />
-        </div>
-        <div className="mb-6 flex items-center justify-between">
+    <div className="min-h-screen bg-[#1c1c1c] text-white relative flex flex-col">
+
+      <main className="flex-1 max-w-7xl w-full mx-auto px-6 pt-12 pb-20 relative z-10 flex flex-col">
+        {/* Title & Action Row */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
           <div>
-            <h2 className="text-xl md:text-2xl font-semibold text-[#1f1a35]">
-              Your Boards
+            <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-white">
+              Dashboard
             </h2>
-            <p className="text-sm text-[#423d59] mt-2">
-              Open a board to continue where you left off.
+            <p className="text-base text-white/50 mt-1">
+              Pick up where you left off or start something new.
             </p>
           </div>
           <div>
-            <CreateScene></CreateScene>
+            <CreateScene />
           </div>
         </div>
-        <DashboardGrid />
-        <div className="my-15  flex justify-center items-center gap-2 text-sm text-[#2f2a45]">
-          <Link href="/">Back To Home</Link>
+
+        {/* Filters and Navigation Row (Mock UI) */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+          {/* View Tabs */}
+          <div className="flex items-center gap-1 p-1 bg-white/5 rounded-lg w-full lg:w-auto">
+            <button 
+            onClick={()=>{setActiveTab("your-boards")}}
+            className={activeTab === "your-boards" ? "px-4 py-2 rounded-md bg-white/10 text-white text-sm font-medium transition-all shadow-sm" : "px-4 py-2 rounded-md text-white/60 hover:text-white hover:bg-white/5 text-sm font-medium transition-all"}>
+              Your Boards
+            </button>
+            <button 
+            onClick={()=>{setActiveTab("recent")}}
+            className={activeTab === "recent" ? "px-4 py-2  rounded-md bg-white/10 text-white text-sm font-medium transition-all shadow-sm" : "px-4 py-2 rounded-md text-white/60 hover:text-white hover:bg-white/5 text-sm font-medium transition-all"}>
+              Recent
+            </button>
+            <button 
+            onClick={()=>{setActiveTab("shared-with-me")}}
+            className={activeTab === "shared-with-me" ? "px-4 py-2 rounded-md bg-white/10 text-white text-sm font-medium transition-all shadow-sm" : "px-4 py-2 rounded-md text-white/60 hover:text-white hover:bg-white/5 text-sm font-medium transition-all"}>
+              Shared with me
+            </button>
+          </div>
+
+          {/* Search & Sort */}
+          <div className="flex items-center gap-3 w-full lg:w-auto">
+            <div className="relative flex-1 lg:min-w-[280px]">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+              <input
+                type="text"
+                placeholder="Search boards..."
+                className="w-full bg-white/5 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder-white/40 focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                disabled
+              />
+            </div>
+          </div>
         </div>
+
+        {/* Dashboard Grid */}
+        {activeTab === "your-boards" && <DashboardGrid />}
+        {activeTab === "recent" && <DashboardGrid recent={true} />}
+        {activeTab === "shared-with-me" && <DashboardGrid />}
+
       </main>
     </div>
   );
