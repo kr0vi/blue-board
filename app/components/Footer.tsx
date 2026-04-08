@@ -29,13 +29,13 @@ export default function Footer() {
             <h4 className="text-[10px] tracking-[0.15em] text-white/50 uppercase font-medium">
               (PRODUCT)
             </h4>
-            <Link href="#" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
+            <Link href="/#features" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
               Features
             </Link>
-            <Link href="#" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
+            <Link href="/#about" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
               About
             </Link>
-            <Link href="#" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
+            <Link href="/#pricing" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
               Pricing
             </Link>
           </div>
@@ -45,7 +45,7 @@ export default function Footer() {
             <h4 className="text-[10px] tracking-[0.15em] text-white/50 uppercase font-medium">
               (RESOURCES)
             </h4>
-            <Link href="#" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
+            <Link href="/feedback" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
               Feedback
             </Link>
           </div>
@@ -55,10 +55,10 @@ export default function Footer() {
             <h4 className="text-[10px] tracking-[0.15em] text-white/50 uppercase font-medium">
               (Developer)
             </h4>
-            <Link href="#" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
+            <Link href="/contact" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
               Contact
             </Link>
-            <Link href="www.github.com/kr0v" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
+            <Link href="https://github.com/kr0v" target="_blank" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
               Github
             </Link>
           </div>
