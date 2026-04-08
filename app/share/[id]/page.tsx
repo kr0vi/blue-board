@@ -65,11 +65,11 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       </div>
 
       {/* Top Header Bar */}
-      <div className="absolute top-0 left-0 right-0 bg-gradient-to-b from-black via-black to-transparent pointer-events-none z-40">
+      <div className="absolute top-0 left-0 right-0 pointer-events-none z-40">
         <div className="px-6 py-4 flex items-center justify-between pointer-events-auto">
           {/* Left Side - Navigation */}
           <Link href="/dashboard">
-            <button className="flex items-center cursor-pointer gap-2 bg-[#ffffff00] backdrop-blur-sm border border-[#49494da6] text-white rounded-lg px-4 py-2.5 text-sm transition-all duration-200">
+            <button className="flex bg-white/5   border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all duration-200 items-center cursor-pointer gap-2 bg-[#ffffff00] backdrop-blur-sm border border-[#49494da6] text-white rounded-lg px-4 py-2.5 text-sm transition-all duration-200">
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -90,9 +90,9 @@ function page({ params }: { params: Promise<{ id: string }> }) {
           {/* Right Side - Board Info and Actions */}
           <div className="flex items-center gap-3">
             {/* Board Status Badge */}
-            <div className="flex items-center gap-2 bg-[#ffffff00] backdrop-blur-sm border border-[#49494da6] rounded-lg px-4 py-2.5">
-              <div className="w-2 h-2 bg-[#deddfd] rounded-full"></div>
-              <span className="text-sm font-medium text-[#deddfd]">
+            <div className="flex items-center gap-2  backdrop-blur-smrounded-lg px-4 py-2.5  bg-white/5   border border-white/5 hover:bg-white/10 hover:border-white/20 transition-all duration-200">
+              <div className="w-2 h-2 bg-white rounded-full"></div>
+              <span className="text-sm font-medium">
                 Read-only
               </span>
             </div>
@@ -122,7 +122,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
       </div>
 
       {/* Bottom Info Bar */}
-      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black to-transparent pointer-events-none z-40">
+      <div className="absolute bottom-0 left-0 right-0 pointer-events-none z-40">
         <div className="px-6 py-6 pointer-events-auto">
           <div className="flex items-end justify-between max-w-5xl">
             {/* Title and Shared Info */}
@@ -137,7 +137,7 @@ function page({ params }: { params: Promise<{ id: string }> }) {
 
             {/* Board Stats or Actions */}
             <div className="flex items-center gap-4 text-white text-sm">
-              <div className="flex items-center gap-2 bg-[#ffffff00] backdrop-blur-sm border border-[#49494da6] rounded-lg px-3 py-2">
+              <div className="flex items-center gap-2 bg-white backdrop-blur-sm border border-[#49494da6] rounded-lg px-3 py-2">
                 <svg
                   className="w-4 h-4 text-white"
                   fill="none"

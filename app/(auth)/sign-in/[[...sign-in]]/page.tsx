@@ -1,35 +1,35 @@
 import Navbar from "../../../components/Navbar";
+import Footer from "../../../components/Footer";
 import { SignIn } from "@clerk/nextjs";
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-[#E0DFFF] text-[#19172a] relative overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[url(/overlay.png)] bg-cover bg-center mix-blend-multiply opacity-10"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -top-24 -left-20 h-72 w-72 rounded-full bg-white/30 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-28 -right-16 h-80 w-80 rounded-full bg-[#c8c2ef]/60 blur-3xl"
-        aria-hidden="true"
-      />
+    <div className="min-h-screen bg-[#1c1c1c] text-white flex flex-col">
       <Navbar />
-      <main className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
-        <section className="mx-auto max-w-md rounded-3xl border-2 border-[#2f2a45] bg-white/70 backdrop-blur-sm shadow-[0_20px_60px_rgba(47,42,69,0.2)] p-4 sm:p-6 md:p-8">
-          <div className="mb-6 text-center">
-            <h1 className="text-2xl md:text-3xl font-semibold text-[#201b34]">
-              Welcome back
-            </h1>
-            <p className="mt-2 text-sm text-[#423d59]">
-              Sign in to continue to your boards.
-            </p>
-          </div>
-          <SignIn />
-        </section>
+      <main className="flex-1 w-full relative flex items-center justify-center py-14 md:py-20 px-4 sm:px-6 lg:px-8">
+        <SignIn
+          appearance={{
+            elements: {
+              formButtonPrimary: "bg-white hover:bg-gray-200 text-black rounded-xl",
+              card: "shadow-2xl rounded-2xl p-8 bg-[#2a2a2a] border border-[#333] text-white",
+              headerTitle: "text-2xl font-bold text-white",
+              headerSubtitle: "text-gray-400",
+              socialButtonsBlockButton: "border border-[#444] hover:bg-[#333] text-white",
+              socialButtonsBlockButtonText: "text-white font-medium",
+              formFieldInput: "rounded-lg bg-[#1c1c1c] border-[#444] text-white focus:border-white focus:ring-white",
+              formFieldLabel: "text-gray-300",
+              footerActionText: "text-gray-400",
+              footerActionLink: "text-white hover:text-gray-300",
+              identityPreviewText: "text-white",
+              identityPreviewEditButtonIcon: "text-gray-400 hover:text-white",
+              formFieldInputShowPasswordButton: "text-gray-400 hover:text-white",
+              dividerLine: "bg-[#444]",
+              dividerText: "text-gray-400"
+            },
+          }}
+        />
       </main>
+      <Footer />
     </div>
   );
 }

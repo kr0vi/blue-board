@@ -1,14 +1,18 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Search, Smile } from "lucide-react";
 import DashboardGrid from "../components/DashboardGrid";
 import CreateScene from "../components/CreateScene";
 import { useState } from "react";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 export default  function DashboardPage() {
   const [activeTab, setActiveTab] = useState("your-boards");
   
   return (
+    <>
+    <Navbar/>
     <div className="min-h-screen bg-[#1c1c1c] text-white relative flex flex-col">
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-6 pt-12 pb-20 relative z-10 flex flex-col">
@@ -65,9 +69,12 @@ export default  function DashboardPage() {
         {/* Dashboard Grid */}
         {activeTab === "your-boards" && <DashboardGrid />}
         {activeTab === "recent" && <DashboardGrid recent={true} />}
-        {activeTab === "shared-with-me" && <DashboardGrid />}
+        {activeTab === "shared-with-me" && <p className=" h-40 text-center flex items-center justify-center font-medium text-2xl"> Soon to be added  <Smile className="ml-2" />   </p>}
 
       </main>
     </div>
+    
+          <Footer></Footer>
+    </>
   );
 }

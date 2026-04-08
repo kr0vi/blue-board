@@ -58,7 +58,7 @@ export default function Footer() {
             <Link href="/contact" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
               Contact
             </Link>
-            <Link href="https://github.com/kr0v" target="_blank" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
+            <Link href="https://github.com/kr0vi" target="_blank" className="text-sm font-medium text-white/90 hover:text-white transition-colors">
               Github
             </Link>
           </div>
